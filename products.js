@@ -5230,24 +5230,6 @@ const PRODUCTS = [
     ]
   },
   {
-    "category": 1,
-    "name": "Frontladergreifer mit Euroaufnahme, Öffnungsweite 104cm, Sale",
-    "price": 1950,
-    "priceLabel": "1.950 €",
-    "url": "https://www.kleinanzeigen.de/s-anzeige/frontladergreifer-mit-euroaufnahme-oeffnungsweite-104cm-sale/3420528265-276-8179",
-    "description": "Zum Verkauf steht hier ein Frontladergreifer mit Euroaufnahme.\n\nTechnische Daten\nRotator 3to\nZange OH016 Öffnungsweite 104cm\nPendel Guss 6to\nHydraulik Schläuche 12L\n\nBei fragen stehe ich gerne zur Verfügung 01736330504\n\nSofort Verfügbar!!!\n\nWir freuen uns auf Ihre Anfrage!!!\n\nMotorgeräte und Forstartikel\nKevin Wuchner\nSchäfigweg 5\n79685 Häg-Ehrsberg",
-    "images": [
-      "images/3403303889-01.webp",
-      "images/3403303889-02.webp",
-      "images/3403303889-03.webp",
-      "images/3403303889-04.webp",
-      "images/3403303889-06.webp",
-      "images/3403303889-05.webp",
-      "images/3403303889-07.webp",
-      "images/3403303889-08.webp"
-    ]
-  },
-  {
     "category": 4,
     "name": "Schneefräse Hecht 9666, Arbeitsbreite 67cm, Griffheizung",
     "price": 1800,
@@ -5473,8 +5455,8 @@ const PRODUCTS = [
   {
     "category": 4,
     "name": "Schneefräse Hecht 9542 SQ, Arbeitsbreite 106cm",
-    "price": 2000,
-    "priceLabel": "2.000 €",
+    "price": 2250,
+    "priceLabel": "2.250 €",
     "url": "https://www.kleinanzeigen.de/s-anzeige/schneefraese-hecht-9542-sq-arbeitsbreite-106cm/2941942058-276-8179",
     "description": "!!!Auf Lager!!!\n\n\n!!Sonderpreis!!\n\nVerkaufe eine neue Schneefräse Hecht 9542SQ.\n\nGroße Schneefräse, optimal für große Flächen, Wurfweite bis zu 16m\n\nTechnische Daten:\nArbeitsbreite 106cm\nAnlasser\nBenzin Motor 420ccm/ 15,5Ps\nGriffheizung\nLED Scheinwerfer\n\nBei fragen stehe ich gerne zur Verfügung 01736330504\n\nMotorgeräte und Forstartikel\nKevin Wuchner\nSchäfigweg 5\n79685 Häg-Ehrsberg\n\nEs gelten die AGB'S unserer Firma diese finden Sie auf www.wuchner-motorgeraete-forstartikel.de",
     "images": [
