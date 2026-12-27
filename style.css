@@ -75,25 +75,41 @@
 
 /* Festtagsgruß */
 .festnav .brand img{max-height:78px;max-width:27vw}
-.festgruss{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0}
-.festgruss svg{width:82px;height:auto;flex:none}
-.festgruss p{margin:0;color:#194934;font-size:12px;font-weight:600;line-height:1.28;max-width:245px;text-wrap:balance}
-.festgruss strong{color:#a41e31;font-weight:800}
-.flackern{animation:kerzenlicht 1.34s ease-in-out infinite alternate}
-.flackern.zwei{animation-duration:1.06s;animation-delay:-.65s}
-.flackern.drei{animation-duration:1.51s;animation-delay:-1s}
-.flackern.vier{animation-duration:1.19s;animation-delay:-.35s}
-@keyframes kerzenlicht{
-  0%,100%{transform:rotate(-5deg) scale(.98,1.04)}
-  23%{transform:rotate(6deg) scale(1.05,.89)}
-  46%{transform:rotate(-2deg) scale(.96,1.08)}
-  67%{transform:rotate(4deg) scale(1,.95)}
-  84%{transform:rotate(-7deg) scale(1.04,.92)}
+.festgruss{
+  position:relative;flex:1;min-width:0;max-width:460px;overflow:hidden;border-radius:8px;
+  background:radial-gradient(ellipse at 50% 100%,#273969,#10172e 80%);color:white
 }
+.festgruss svg{display:block;width:100%;height:50px}
+.salve{--phase:-1.6s}
+.salve + .salve{--phase:-.4s}
+.salve + .salve + .salve{--phase:-2.8s}
+.aufstieg,.funken{transform-origin:0 0;animation:flug 3.6s ease-out var(--phase) infinite}
+.funken{animation-name:feuerwerk}
+@keyframes flug{
+  0%{transform:translateY(45px);opacity:0}
+  8%{opacity:1}
+  31%{transform:translateY(0);opacity:1}
+  34%,100%{transform:translateY(0);opacity:0}
+}
+@keyframes feuerwerk{
+  0%,30%{transform:scale(.06);opacity:0}
+  33%{transform:scale(.22);opacity:1}
+  56%{transform:scale(.92);opacity:1}
+  88%,100%{transform:translateY(6px) scale(1.13);opacity:0}
+}
+.laufband{overflow:hidden;margin:0 6px 5px}
+.laufband p{display:flex;width:max-content;margin:0;white-space:nowrap;font-size:13px;font-weight:700;line-height:18px;animation:grusslauf 21s linear infinite}
+.laufband span{flex:none;padding-right:2.5em}
+@keyframes grusslauf{to{transform:translateX(-50%)}}
+.gruss-pause,.festgruss label{position:absolute;z-index:1;right:0;top:0;width:26px;height:26px;margin:0;cursor:pointer}
+.gruss-pause{opacity:0;z-index:2}
+.festgruss label{display:grid;place-items:center;background:#10172eb3;border-radius:0 0 0 9px}
+.festgruss label::before{content:"";width:4px;height:10px;border-inline:3px solid white;box-sizing:content-box}
+.gruss-pause:checked + label::before{width:0;height:0;border:6px solid transparent;border-left:9px solid white;border-right:0}
+.gruss-pause:focus-visible + label{outline:2px solid #ffc263;outline-offset:-3px}
+.gruss-pause:checked ~ svg .aufstieg,.gruss-pause:checked ~ svg .funken,.gruss-pause:checked ~ .laufband p{animation-play-state:paused}
 @media(min-width:701px) and (max-width:1199px){
   .festnav .main-nav{gap:14px;font-size:12px}
-  .festgruss svg{width:70px}
-  .festgruss p{font-size:11.5px}
 }
 @media(min-width:701px) and (max-width:1040px){
   .site-header .festnav{height:auto;flex-wrap:wrap;gap:4px 12px;padding:5px 0}
@@ -103,15 +119,11 @@
 @media(max-width:700px){
   .site-header .festnav{height:auto;min-height:76px;gap:5px;padding:5px 0}
   .festnav .main-nav{top:100%}
-  .festgruss p{font-size:11.5px}
-  .festgruss svg{width:72px}
   html{scroll-padding-top:105px}
 }
 @media(max-width:540px){
-  .festgruss{flex-direction:column;gap:1px;text-align:center}
-  .festgruss svg{width:66px}
-  .festgruss p{font-size:clamp(10.5px,2.6vw,11.5px);line-height:1.21;max-width:245px}
-  html{scroll-padding-top:130px}
+  .festgruss svg{height:46px}
+  .laufband p{font-size:12px}
 }
 @media(max-width:374px){
   .festnav .menu-toggle{padding:0 2px}
