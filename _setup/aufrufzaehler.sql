@@ -17,7 +17,9 @@ create function kw_statistik.erhoehen() returns void
 language sql volatile security definer set search_path = ''
 as $$
   insert into kw_statistik.tageswerte as t (tag, aufrufe)
-  values ((now() at time zone 'Europe/Berlin')::date, 1)
+  select (now() at time zone 'Europe/Berlin')::date, 1
+  where auth.uid() is null
+    and current_setting('request.headers', true)::jsonb ->> 'origin' = 'https://kw-forsttechnik.github.io'
   on conflict (tag) do update set aufrufe = t.aufrufe + 1;
 $$;
 revoke all on function kw_statistik.erhoehen() from public, anon, authenticated;
